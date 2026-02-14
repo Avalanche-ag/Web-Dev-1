@@ -6,6 +6,7 @@ const SocietyModule = () => {
     const [selectedSection, setSelectedSection] = useState(''); // Track which section (About, Events, Subscribe) to display
     const [email, setEmail] = useState('');
     const [subscriptionMessage, setSubscriptionMessage] = useState('');
+    const [emailError, setEmailError] = useState('');
 
     const societies = [
         { id: 'coding-society', name: 'Coding Society' },
@@ -67,13 +68,37 @@ const SocietyModule = () => {
         setSelectedSection(section);
     };
 
+    const validateEmail = (email) => {
+        // Regex pattern for email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
     const handleSubscribe = (e) => {
         e.preventDefault();
-        if (email) {
-            setSubscriptionMessage(`You have successfully subscribed to the ${societies.find(s => s.id === selectedSociety).name} newsletter!`);
-        } else {
-            alert('Please enter a valid email.');
+        
+        // Clear previous messages
+        setEmailError('');
+        setSubscriptionMessage('');
+        
+        // Validate email
+        if (!email || email.trim() === '') {
+            setEmailError('Please enter an email address.');
+            return;
         }
+        
+        if (!validateEmail(email)) {
+            setEmailError('Please enter a valid email address.');
+            return;
+        }
+        
+        // If validation passes
+        setSubscriptionMessage(
+            `You have successfully subscribed to the ${
+                societies.find(s => s.id === selectedSociety).name
+            } newsletter!`
+        );
+        setEmail(''); // Clear email input after successful subscription
     };
 
     return (
@@ -127,12 +152,26 @@ const SocietyModule = () => {
                             type="email"
                             placeholder="Enter your email"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => {
+                                setEmail(e.target.value);
+                                // Clear error when user starts typing
+                                if (emailError) {
+                                    setEmailError('');
+                                }
+                            }}
+                            className={emailError ? 'error' : ''}
                             required
                         />
-                        <button type="submit">Subscribe</button>
+                        <button 
+                            type="submit" 
+                            disabled={!email || !validateEmail(email)}
+                            className={!email || !validateEmail(email) ? 'disabled' : ''}
+                        >
+                            Subscribe
+                        </button>
                     </form>
-                    {subscriptionMessage && <p>{subscriptionMessage}</p>}
+                    {emailError && <p className="error-message">{emailError}</p>}
+                    {subscriptionMessage && <p className="success-message">{subscriptionMessage}</p>}
                 </div>
             )}
         </div>

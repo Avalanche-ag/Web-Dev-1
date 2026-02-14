@@ -166,6 +166,41 @@ h2 {
     transform: translateY(-2px);
 }
 
+/* Error message styling */
+.subscribe-section .error-message {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #dc3545; /* Red color for errors */
+    font-weight: 600;
+}
+
+/* Success message styling */
+.subscribe-section .success-message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+/* Disabled button styling */
+.subscribe-section button:disabled,
+.subscribe-section button.disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.subscribe-section button:disabled:hover,
+.subscribe-section button.disabled:hover {
+    background-color: #cccccc;
+    transform: none;
+}
+
+/* Error state for input */
+.subscribe-section input.error {
+    border: 2px solid #dc3545;
+}
+
 .subscribe-section p {
     margin-top: 20px;
     font-size: 18px;
